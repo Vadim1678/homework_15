@@ -1,0 +1,21 @@
+from django.contrib import admin
+from .models import Book
+
+class BookAdmin(admin.ModelAdmin):
+    list_display = (
+        "title",
+        "author",
+        "price",
+        "published_date",
+        "is_available",
+    )
+
+    list_filter = ("is_available", "published_date")
+
+    search_fields = ["title", "description"]
+
+    ordering = ("-published_date", "title")
+
+    readonly_fields = ("price", "published_date")
+
+admin.site.register(Book, BookAdmin)
